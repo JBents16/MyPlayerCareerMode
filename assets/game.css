@@ -1,0 +1,105 @@
+/* The game sits on a mown pitch in front of a home crowd. --kit, --trim and --on are the current club's colours, set in game.js */
+:root{color-scheme:light;--ink:#10241b;--dim:#40564b;--line:#d5e2da;--pitch:#0d7a45}
+body{background:repeating-linear-gradient(180deg,#0e8449 0 96px,#0b7540 96px 192px)}
+.top{color:var(--on,#fff)}
+body::before{content:'';position:absolute;z-index:-1;inset:0 0 auto;height:140px;background:var(--kit,#10241b)}
+body{position:relative;isolation:isolate}
+main{max-width:980px;margin:auto;padding:0 16px 40px}
+h1,h2,h3,.big{font-family:'Barlow Condensed',sans-serif;margin:0 0 8px;line-height:1.1}
+small,.dim{color:var(--dim)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.grid>div{min-width:0}
+
+.start{color:#fff;padding:20px 0 14px}.start h1{font-size:clamp(2.6rem,8vw,4rem)}.start p{margin:0;font-size:1.1rem}
+.card.form{border-top:12px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#ffc53d 0 20%,#c4256b 20% 40%,#1551b5 40% 60%,#ff8a1f 60% 80%,#6a3ab2 80%) border-box}.form label{font-weight:600}
+
+/* Cards: a coloured heading per subject. --c is the colour, --t the text on it */
+.card{--c:#0b5e38;--t:#fff;background:color-mix(in srgb,var(--c) 9%,#fff);color:var(--ink);border-radius:10px;padding:16px;min-width:0;margin-bottom:14px;overflow:hidden}
+.card h2{font-size:1.9rem}
+.card:not(.form):not(.legacy)>h3:first-child,.pick>h3{background:var(--c);color:var(--t);margin:-16px -16px 14px;padding:12px 16px;font-size:1.35rem}
+.card h3 .shield{width:24px;height:27px}
+.pick .cat{display:block;background:var(--c);color:var(--t);margin:-16px -16px 0;padding:10px 16px 0;font-weight:600}
+.pick .cat+h3{margin-top:0;padding-top:2px}
+.move,.moves{--c:#1551b5}.injury{--c:#c8102e}.home,.rel{--c:#c4256b}.club,.dev{--c:#007a73}.public{--c:#6a3ab2}
+.money,.cash,.cups{--c:#ffc53d;--t:#10241b}.news{--c:#6a3ab2}.recap{--c:var(--kit);--t:var(--on)}.recap>h3{border-bottom:6px solid var(--trim)}.hist{--c:#c8102e}
+.legacy{border-top:10px solid var(--amber)}
+.card p{margin:0 0 12px}
+
+input,select,button{display:block;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:8px;padding:11px 12px;width:100%;margin-bottom:8px}
+button{cursor:pointer;text-align:left;transition:transform .12s}
+button:active{transform:translateY(1px)}
+.pick button{border-color:color-mix(in srgb,var(--c) 45%,#fff)}
+.pick button:hover:enabled{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,#fff)}
+.pick button.on{background:var(--c);border-color:var(--c);color:var(--t)}.pick button.on small{color:inherit}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.go{background:var(--amber);border-color:var(--amber);color:#1a1400;font-weight:600;font-size:1.1rem;text-align:center;padding:14px}
+button.go:hover:enabled{background:#ffd56e}
+.go:disabled{opacity:1;background:#5f9a7b;border-color:#5f9a7b;color:#10241b}
+.recap button{width:auto;margin:0;background:#10241b;border-color:#10241b;color:#fff}.recap button:hover{background:#2a4a3b}
+.quit,.top button{background:transparent;color:#fff;border-color:#ffffff80}.quit{text-align:center}.quit:hover{border-color:#fff}
+.top button{color:inherit;border-color:currentColor}.top button:hover{background:color-mix(in srgb,currentColor 14%,transparent)}
+:focus-visible{outline-color:#10241b;box-shadow:0 0 0 2px #fff}
+
+.banner{position:relative;margin-top:-92px;display:flex;align-items:center;gap:16px;padding:20px;border-radius:10px 10px 0 0;color:var(--on,#fff);background:var(--kit,#10241b);border-bottom:10px solid var(--trim,#ffc53d)}
+.banner>.shield{width:60px;height:69px;margin:0}
+.banner>div:nth-of-type(1){min-width:0;flex:1}
+.banner h1{font-size:clamp(1.9rem,6vw,3rem);margin:0 0 4px;overflow-wrap:anywhere}.banner p{margin:0}
+.ovr{text-align:center;background:#10241b;color:#fff;border-radius:10px;padding:8px 14px 10px}
+.ovr b{display:block;font:700 3rem/1 'Barlow Condensed',sans-serif;color:var(--amber)}.ovr small{color:#fff}
+
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:14px;border-radius:0 0 10px 10px;overflow:hidden}
+.stat{padding:12px 14px;color:var(--t);background:var(--c);min-width:0}
+.stat .big{font-size:1.9rem;margin:0}.stat small{color:inherit}
+.blue{--c:#1551b5;--t:#fff}.pink{--c:#c4256b;--t:#fff}.orange{--c:#ff8a1f;--t:#10241b}.gold{--c:#ffc53d;--t:#10241b}.purple{--c:#6a3ab2;--t:#fff}
+
+.bar{display:grid;grid-template-columns:90px 1fr 28px;gap:8px;align-items:center;padding:3px 0}
+.bar i{height:12px;background:#10241b1f;border-radius:6px;overflow:hidden}.bar b{display:block;height:12px}
+.dev .bar{grid-template-columns:90px 1fr 28px 34px}
+.up{color:#0b7a3b;font-weight:600}.down{color:#c0321a;font-weight:600}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}dl div:last-child{border:0}dd{margin:0;font-weight:600}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}td,th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+tr:nth-child(even) td{background:#ffffffa6}td,th{border-color:#10241b1f}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+main>h2,.done h2{color:#fff}
+
+/* Season report pop-up */
+body:has(dialog[open]){overflow:hidden}
+dialog{width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:14px;color:var(--ink);background:#fff;overflow:hidden auto;overscroll-behavior:contain}
+dialog::backdrop{background:#04301ddb}
+dialog[open]{animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+dialog header{display:flex;align-items:center;gap:16px;padding:20px;background:var(--kit);color:var(--on);border-bottom:10px solid var(--trim)}
+dialog header .shield{width:58px;height:66px;margin:0}
+dialog header small{color:inherit}dialog h2{font-size:clamp(1.8rem,7vw,2.4rem);margin:2px 0}
+dialog .tiles{grid-template-columns:repeat(4,1fr);border-radius:0;margin:0}
+dialog .stat .big{font-size:2.8rem}dialog .stat small{display:block;font-weight:600}
+dialog[open] .stat{animation:rise .4s calc(.12s + var(--i)*.07s) cubic-bezier(.2,.8,.2,1) both}
+dialog h3{font-size:1.25rem;margin:0 0 8px}dialog section{padding:16px 20px 0}
+/* League finish: one block per team, coloured by what that place earns */
+.ladder{display:flex;align-items:flex-end;gap:2px;height:46px}
+.ladder i{flex:1;height:16px;border-radius:2px;background:#c9d8cf}
+.ladder .eu,.key .eu{background:#1d6fe0}.ladder .pro,.key .pro{background:#1f9d55}.ladder .rel,.key .rel{background:#e0432f}
+.ladder .me{flex:0 0 40px;height:44px;border-radius:6px;background:var(--kit);color:var(--on);border:4px solid var(--trim);outline:1px solid #10241b40;display:grid;place-items:center;font:700 1.3rem/1 'Barlow Condensed',sans-serif}
+.key{display:flex;flex-wrap:wrap;gap:2px 16px;margin:8px 0 0;font-size:.85rem;color:var(--dim)}.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+.attrs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.attrs div{border-radius:8px;padding:8px 4px;text-align:center;background:#e3ebe6;font-size:.82rem}
+.attrs b{display:block;font:700 1.6rem/1.05 'Barlow Condensed',sans-serif}.attrs .inc{background:#c5efd3}.attrs .dec{background:#ffd3ca}
+.attrs span{display:block;font-weight:600;color:#0a6631}.attrs .dec span{color:#a32512}.attrs div:not(.inc,.dec) span{color:var(--dim)}
+dialog em{display:block;font-style:normal;font-size:.85rem;line-height:1.2;margin-top:4px}
+dialog ul{list-style:none;margin:0;padding:16px 20px 0;display:flex;flex-wrap:wrap;gap:6px}
+dialog li{padding:8px 12px;border-radius:8px;background:#e8f1ec}
+dialog li.won{background:var(--amber);font-weight:600}dialog li.award{background:#6a3ab2;color:#fff;font-weight:600}
+dialog li.good{background:#0b7a3b;color:#fff;font-weight:600}dialog li.bad{background:#c8102e;color:#fff;font-weight:600}
+dialog dl{padding:10px 20px 4px;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}dialog dl div,dialog dl div:last-child{border-bottom:1px solid var(--line)}dialog dl div:last-child:nth-child(odd){grid-column:1/-1}dialog dd{text-align:right}
+dialog form{position:sticky;bottom:0;background:#fff;padding:10px 20px 16px;box-shadow:0 -8px 12px -8px #10241b40}dialog .go{margin:0}
+.confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.confetti i{position:absolute;top:-20px;width:9px;height:15px;opacity:0;animation:fall 2.4s var(--d) ease-in both}
+@keyframes fall{0%{opacity:1;transform:rotate(var(--r))}85%{opacity:1}100%{opacity:0;transform:translateY(640px) rotate(calc(var(--r) + 540deg))}}
+
+@media(max-width:640px){
+ .banner{padding:14px;gap:12px}.banner>.shield{width:42px;height:48px}.ovr{padding:6px 10px 8px}.ovr b{font-size:2.3rem}
+ .tiles{grid-template-columns:repeat(6,1fr)}.stat{grid-column:span 2;padding:10px 12px}.stat:nth-child(-n+2){grid-column:span 3}
+ .banner{margin-top:-64px}.attrs{grid-template-columns:repeat(3,1fr)}dialog dl{grid-template-columns:1fr}.ladder i{min-width:0}
+ dialog .tiles{grid-template-columns:1fr 1fr}dialog .stat,dialog .stat:nth-child(-n+2){grid-column:auto}
+}
+.cup{vertical-align:-3px;margin-right:6px}
