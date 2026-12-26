@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Football Career Simulator</title>
+<meta name="description" content="Create a player at 16 and play season by season to retirement through 19 English and European leagues. Free, in your browser, no account.">
+<meta property="og:title" content="Football Career Simulator">
+<meta property="og:description" content="Create a player at 16 and play season by season to retirement through 19 English and European leagues. Free, in your browser, no account.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#07492c">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/home.css">
+</head><body>
+<header class="top"><a class="brand" href="/"><img src="/assets/favicon.svg" alt="">Football Career Simulator</a><nav><a class="jump" href="#decisions">What you decide</a><a class="jump" href="#leagues">Leagues</a><a href="/play">Play</a></nav></header>
+<div class="stand" aria-hidden="true"></div>
+<main>
+<section class="wrap">
+ <div class="climb">
+  <div class="rung r1" style="--end:0"><span>Top flight</span></div>
+  <div class="rung r2" style="--end:6"><span>Championship</span></div>
+  <div class="rung r3" style="--end:5"><span>League One</span></div>
+  <div class="rung r4" style="--end:4"><span>League Two</span></div>
+  <div class="rung r5" style="--end:3"><span>National League</span></div>
+  <div class="rung r6" style="--end:2"><span>National League South</span></div>
+  <div class="run r6" style="--i:0;--kit:#7a263a;--trim:#1551b5;--on:#fff;grid-column:1/3"><b data-short="CH"><span>Chesham</span></b><div class="won"><i></i><i></i></div></div>
+  <div class="run r5 one" style="--i:1;--kit:#1551b5;--trim:#fff;--on:#fff;grid-column:3/4"><b>HA</b><div class="won"><i><u></u></i></div></div>
+  <div class="run r4 one" style="--i:2;--kit:#1551b5;--trim:#fff;--on:#fff;grid-column:4/5"><b>HA</b><div class="won"><i><u></u></i></div></div>
+  <div class="run r3 one" style="--i:3;--kit:#1551b5;--trim:#fff;--on:#fff;grid-column:5/6"><b>HA</b><div class="won"><i><u></u></i></div></div>
+  <div class="run r2 one" style="--i:4;--kit:#7a263a;--trim:#6cabdd;--on:#fff;grid-column:6/7"><b>WH</b><div class="won"><i></i></div></div>
+  <div class="run r1" style="--i:5;--kit:#d3122e;--trim:#fff;--on:#fff;grid-column:7/17"><b>Arsenal</b><div class="won"><i></i><i><u></u></i><i></i><i><u></u></i><i><u></u></i><i></i><i><u></u><u></u><u></u></i><i></i><i><u></u></i><i><u></u><u></u></i></div></div>
+  <div class="run r1" style="--i:6;--kit:#d3122e;--trim:#fff;--on:#fff;grid-column:17/19"><b data-short="LI"><span>Liverpool</span></b><div class="won"><i><u></u></i><i><u></u></i></div></div>
+  <div class="run r1 one" style="--i:7;--kit:#d3122e;--trim:#fff;--on:#fff;grid-column:19/20"><b>AR</b><div class="won"><i><u></u></i></div></div>
+  <div class="run r1 one" style="--i:8;--kit:#fff;--trim:#0b1f4d;--on:#111;grid-column:20/21"><b>TO</b><div class="won"><i></i></div></div>
+  <div class="run r1 one" style="--i:9;--kit:#fff;--trim:#111;--on:#111;grid-column:21/22"><b>VA</b><div class="won"><i></i></div></div>
+  <div class="run r2 one" style="--i:10;--kit:#d3122e;--trim:#fff;--on:#fff;grid-column:22/23"><b>SO</b><div class="won"><i><u></u></i></div></div>
+  <div class="run r1" style="--i:11;--kit:#d3122e;--trim:#fff;--on:#fff;grid-column:23/25"><b data-short="SO"><span>Soton</span></b><div class="won"><i></i><i></i></div></div>
+  <div class="age" style="grid-column:1">16</div><div class="age" style="grid-column:3">18</div><div class="age" style="grid-column:6">21</div><div class="age" style="grid-column:10">25</div><div class="age" style="grid-column:15">30</div><div class="age" style="grid-column:20">35</div><div class="age" style="grid-column:24">39</div>
+  <div class="pitch"><h1>You’re 16. Where you finish is up to you.</h1>
+   <p>Sign for your first club, then play season by season until you retire. Choose the transfers, the contracts, the injury treatment and the life outside football.</p>
+   <a class="play" id="start" href="/play">Start your career</a></div>
+ </div>
+ <div class="told"><p>Above is one career from the simulator. A striker signed for Chesham at 16, won three promotions in a row with Halifax, and spent ten seasons at Arsenal. It ended at 40 after 611 league games, 263 goals, 107 caps and 16 trophies. Each <u></u>is a trophy.</p></div>
+</section>
+<section class="wrap decide" id="decisions">
+ <figure class="sample"><div class="panel"><h3>Injury: Hamstring strain</h3>
+  <p>Private specialist<small>Miss about 12% of next season, costs £13k</small></p>
+  <p>Club physio programme<small>Miss about 15% of next season</small></p>
+  <p class="on">Rush back<small>Miss about 8% of next season, lose pace</small></p></div>
+  <figcaption>A choice from the game. Rushing back also makes the next injury more likely.</figcaption></figure>
+ <div><h2>Every summer, a few decisions</h2><dl class="calls">
+  <div class="blue"><dt>Transfers and contracts</dt><dd>Good form brings bids. Weigh the wage, the signing bonus and whether you’d start. Your club can turn a bid down, and an expired contract lets you leave for free.</dd></div>
+  <div class="orange"><dt>Loans</dt><dd>If you’re 22 or under and not starting, drop down a level for a season to get games. Playing more helps you improve faster.</dd></div>
+  <div class="teal"><dt>Development</dt><dd>Your attributes change by themselves after each season. Form counts most, then playing time and age, so the club you pick matters.</dd></div>
+  <div class="gold"><dt>Money</dt><dd>Wages, bonuses and sponsors come in. Tax, agent fees and that supercar go out.</dd></div>
+  <div class="pink"><dt>Life off the pitch</dt><dd>A partner, children, a puppy, a friend’s restaurant. Stories run on for years, and how you treat people affects your form and your place in the team.</dd></div>
+  <div class="purple"><dt>Your country</dt><dd>Play well at a high enough level and you’ll be called up, with a tournament every other summer.</dd></div>
+ </dl></div>
+</section>
+<section class="wrap leagues" id="leagues"><h2>19 leagues, 151 clubs</h2>
+ <p>You get three offers at 16: one from the lower divisions, one from the middle and one near the top. Clubs go up and down as you play, and yours can go with you.</p>
+ <div class="lands" id="lands"></div><noscript><p>Turn on JavaScript to see the clubs and play the game.</p></noscript></section>
+<section class="wrap finish"><div class="last"><h2>Three clubs are waiting.</h2><a class="play" href="/play">Start your career</a></div></section>
+</main>
+<footer class="foot"><p>Club shields are original drawings in club colours, not official badges. Wages, fees and results are made up by the simulator.</p></footer>
+<script src="/assets/leagues.js"></script>
+<script src="/assets/home.js"></script>
+</body></html>
