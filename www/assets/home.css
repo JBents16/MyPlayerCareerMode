@@ -1,0 +1,83 @@
+.wrap{max-width:1200px;margin:auto;padding:0 16px}
+h1,h2,h3{font-family:'Barlow Condensed',sans-serif;line-height:1;margin:0;text-wrap:balance}
+h1{font-size:clamp(3rem,6.4vw,5.4rem);line-height:.94}
+h2{font-size:clamp(2.2rem,4.4vw,3.4rem)}
+
+.r1{grid-row:1}.r2{grid-row:2}.r3{grid-row:3}.r4{grid-row:4}.r5{grid-row:5}.r6{grid-row:6}
+/* Hero: 24 columns are the seasons from 16 to 39, 6 rows are the divisions */
+.climb{--row:88px;position:relative;display:grid;grid-template-columns:repeat(24,minmax(0,1fr));grid-template-rows:repeat(6,var(--row)) 34px;margin-top:12px}
+.rung{grid-column:1/-1;border-bottom:1px solid var(--line);color:var(--dim);font-size:.9rem;line-height:1.15;padding:10px 0}
+.rung span{display:block;max-width:80px}
+.rung.r6{padding-left:calc(100%/12 + 8px)}.rung.r6 span{max-width:none}
+.run{margin:4px 1px 0;background:var(--kit);color:var(--on,#fff);border-top:5px solid var(--trim);display:flex;flex-direction:column;justify-content:space-between;padding:6px 0 7px;min-width:0;animation:sign .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms);transform-origin:left bottom}
+.run b{font:700 1.15rem/1 'Barlow Condensed',sans-serif;padding:0 8px;white-space:nowrap}
+.run.one b{padding:0;text-align:center}
+.won{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+.won i{display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start;gap:2px;height:28px}
+.won u{width:9px;height:7px;background:var(--amber);border:1px solid #1a1400}
+@keyframes sign{from{opacity:0;transform:translateY(24px)}}
+.age{grid-row:7;color:var(--dim);font-size:.9rem;padding-top:8px;text-align:center;font-variant-numeric:tabular-nums}
+.pitch{grid-column:9/22;grid-row:2/7;align-self:end;background:var(--bg);padding:20px 0 20px 8px;z-index:1}
+.pitch p{font-size:1.15rem;max-width:46ch;margin:18px 0 22px;color:var(--dim)}
+.told{display:grid;grid-template-columns:8fr 16fr;margin:20px 0 0;color:var(--dim)}
+.told p{grid-column:2;margin:0;padding-left:8px;max-width:68ch}
+.told u{display:inline-block;width:9px;height:7px;background:var(--amber);margin-right:3px}
+
+/* Full-width colour bands */
+.decide,.leagues,.finish{box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);background:var(--band)}
+.decide{--band:#eef6f0;color:#10241b;display:grid;grid-template-columns:4fr 8fr;gap:48px;padding-block:88px;margin-top:72px}
+.decide h2{margin-bottom:28px}
+.sample{align-self:start;position:sticky;top:24px;margin:0}
+.sample figcaption{color:#40564b;font-size:.9rem;margin-top:10px}
+.panel{background:#fbeaec;border-radius:10px;padding:16px;overflow:hidden}
+.panel h3{font-size:1.4rem;background:#c8102e;color:#fff;margin:-16px -16px 14px;padding:14px 16px}
+.panel p{margin:0 0 8px;border:2px solid #e892a0;background:#fff;border-radius:8px;padding:10px 12px}
+.panel p.on{border-color:#c8102e;background:#c8102e;color:#fff}
+.panel small{display:block;color:#40564b}.panel .on small{color:inherit}
+.calls{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.calls div{background:var(--c);color:var(--t,#fff);border-radius:10px;padding:20px}
+.calls dt{font:700 1.7rem/1.1 'Barlow Condensed',sans-serif;margin-bottom:8px}
+.calls dd{margin:0;max-width:58ch}
+.blue{--c:#1551b5}.orange{--c:#ff8a1f;--t:#10241b}.teal{--c:#007a73}.gold{--c:#ffc53d;--t:#10241b}.pink{--c:#c4256b}.purple{--c:#6a3ab2}
+
+.leagues{--band:#1551b5;padding-block:88px}
+.leagues>p{max-width:58ch;font-size:1.1rem;margin:14px 0 36px}
+.lands{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.land{--c:#c8102e;background:#fff;color:#10241b;border-radius:10px;padding:0 18px 8px;overflow:hidden}
+.land:nth-child(2){--c:#ffc53d;--t:#10241b}.land:nth-child(3){--c:#0b7a3b}.land:nth-child(4){--c:#10241b}.land:nth-child(5){--c:#6a3ab2}
+.land:first-child{grid-column:1/-1}
+.land h3{font-size:1.9rem;margin:0 -18px;padding:12px 18px;background:var(--c);color:var(--t,#fff)}
+.tier{border-bottom:1px solid #d5e2da;padding:12px 0}.tier:last-child{border:0}
+.tier h4{margin:0 0 8px;font-weight:600;font-size:1rem}
+.tier ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px}
+.tier li{display:flex;align-items:center;font-size:.95rem}
+.tier .shield{width:21px;height:24px}
+.land:first-child .tier{display:grid;grid-template-columns:200px 1fr;gap:16px}
+.land:first-child .tier h4{margin:0}
+
+.finish{--band:#c4256b}
+.last{padding:64px 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+
+@media(max-width:900px){
+ .climb{--row:46px;display:grid;margin-top:0;grid-template-rows:auto repeat(6,var(--row)) 30px}
+ .pitch{grid-column:1/-1;grid-row:1;padding:20px 0 28px}
+ .r1{grid-row:2}.r2{grid-row:3}.r3{grid-row:4}.r4{grid-row:5}.r5{grid-row:6}.r6{grid-row:7}
+ .rung{font-size:.8rem;padding:5px 0}.rung span{max-width:none}
+ .rung:not(.r1),.rung.r6{padding-left:calc(var(--end)*100%/24 + 6px)}
+ .run{border-top-width:3px;padding:3px 0 4px;margin-inline:.5px}
+ .run b{font-size:.95rem;padding:0 4px}.run.one b{font-size:.7rem}
+ .won i{height:17px;gap:1px}.won u{width:7px;height:5px}
+ .age{grid-row:8;font-size:.8rem;padding-top:6px}
+ .told{display:block}.told p{padding:0}
+ .decide{grid-template-columns:1fr;gap:36px;padding-block:56px;margin-top:48px}.sample{position:static}
+ .leagues{padding-block:56px}
+ .lands{grid-template-columns:1fr}
+ .land:first-child .tier{display:block}.land:first-child .tier h4{margin:0 0 8px}
+}
+@media(max-width:760px){
+ .calls{grid-template-columns:1fr}
+ .run b[data-short]{padding:0;text-align:center;font-size:.7rem}
+ .run b[data-short] span{display:none}
+ .run b[data-short]::before{content:attr(data-short)}
+ .age{margin-inline:-8px}.age[style$=":24"]{margin-inline:-8px 0;text-align:right}
+}
